@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViceFund — Turn Your Habits Into Wealth</title>
+  <meta name="description" content="Every time you give in to a bad habit, you invest. Turn your vices into a growing portfolio." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+
+    nav {
+      padding: 24px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-email {
+      color: #888;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .nav-email:hover {
+      color: #fff;
+    }
+
+    .hero {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 100px 40px 80px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #888;
+      font-size: 12px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      color: #4ade80;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #aaa;
+      line-height: 1.6;
+      margin-bottom: 48px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0a0a0a;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.85;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #888;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #333;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: #888;
+      color: #fff;
+    }
+
+    .how {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .how h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background: #4ade80;
+      color: #0a0a0a;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .step h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: #888;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .stats {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      border-top: 1px solid #1a1a1a;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .stat {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 40px;
+      font-weight: 800;
+      color: #4ade80;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .contact {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 40px;
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .contact p {
+      color: #888;
+      margin-bottom: 32px;
+      font-size: 16px;
+    }
+
+    .contact a {
+      color: #4ade80;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact a:hover {
+      opacity: 0.8;
+    }
+
+    footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 32px 40px;
+      text-align: center;
+      color: #444;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">vicefund</div>
+    <a class="nav-email" href="mailto:nikitakachur@gmail.com">contact us</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-tag">coming soon — ios & android</div>
+    <h1>"if i got a dollar every time i did this… <span>i'd be a millionaire."</span></h1>
+    <p>now you will be. every time you give in to a bad habit — you invest. turn your vices into a growing portfolio.</p>
+    <div class="cta-group">
+      <a href="mailto:nikitakachur@gmail.com" class="btn-primary">get early access</a>
+      <a href="mailto:nikitakachur@gmail.com" class="btn-secondary">contact us</a>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>how it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>pick your vice</h3>
+          <p>smoking, alcohol, fast food, social media — choose the habit you want to change.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>set your investment amount</h3>
+          <p>decide how much you want to invest every time you slip. $1, $5, $20 — you choose.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>slip → invest</h3>
+          <p>every time you give in, tap the button. money goes straight into your chosen asset — stocks, etfs, or crypto.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <h3>watch your portfolio grow</h3>
+          <p>whether you quit the habit or not — you're building wealth. withdraw anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-num">57%</div>
+      <div class="stat-label">of americans have less than $1,000 saved</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$23k</div>
+      <div class="stat-label">avg portfolio after 5 years investing $10/slip</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">66</div>
+      <div class="stat-label">days to form a new habit, according to research</div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>get in touch</h2>
+    <p>questions, partnerships, or early access requests.</p>
+    <a href="mailto:nikitakachur@gmail.com">nikitakachur@gmail.com</a>
+  </section>
+
+  <footer>
+    © 2026 vicefund. investing involves risk. past performance does not guarantee future results.
+  </footer>
+
+</body>
+</html>
