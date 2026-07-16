@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViceFund × Alpaca — Partnership Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #060608;
+      color: #fff;
+      font-family: 'Inter', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse, rgba(74,222,128,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(6,6,8,0.9);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo { font-size: 17px; font-weight: 800; letter-spacing: -0.5px; }
+
+    .nav-tag {
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.2);
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    .wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 100px 0 80px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .hero-label {
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: #666;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .meta-label { color: #444; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+    .meta-value { color: #fff; font-size: 15px; font-weight: 600; }
+
+    /* SECTIONS */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .section-label {
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section h2 {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .section > p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    /* CARDS */
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+    .card {
+      background: #0e0e10;
+      padding: 32px 28px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .card:first-child { border-radius: 16px 0 0 16px; }
+    .card:last-child { border-radius: 0 16px 16px 0; }
+
+    @media (max-width: 560px) {
+      .card:first-child { border-radius: 16px 16px 0 0; }
+      .card:last-child { border-radius: 0 0 16px 16px; }
+    }
+
+    .card-icon { font-size: 28px; margin-bottom: 16px; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .card p { color: #555; font-size: 14px; line-height: 1.6; }
+
+    /* FLOW */
+    .flow {
+      background: #0e0e10;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .flow-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .flow-step:last-child { border-bottom: none; padding-bottom: 0; }
+    .flow-step:first-child { padding-top: 0; }
+
+    .flow-num {
+      width: 28px;
+      height: 28px;
+      background: rgba(74,222,128,0.1);
+      color: #4ade80;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-step h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .flow-step p { color: #555; font-size: 13px; line-height: 1.55; }
+
+    .flow-arrow {
+      text-align: center;
+      color: #333;
+      font-size: 18px;
+      padding: 4px 0;
+    }
+
+    /* TECH TABLE */
+    .tech-table {
+      background: #0e0e10;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .tech-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .tech-row:last-child { border-bottom: none; }
+
+    .tech-key { color: #555; font-size: 14px; font-weight: 500; }
+    .tech-val { color: #fff; font-size: 14px; font-weight: 600; }
+
+    .tech-val.green { color: #4ade80; }
+
+    /* SECURITY LIST */
+    .security-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sec-item {
+      background: #0e0e10;
+      border: 1px solid rgba(255,255,255,0.04);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .sec-item:first-child { border-radius: 16px 16px 4px 4px; }
+    .sec-item:last-child { border-radius: 4px 4px 16px 16px; }
+    .sec-item:not(:first-child):not(:last-child) { border-radius: 4px; }
+
+    .sec-check { color: #4ade80; font-size: 16px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .sec-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .sec-item p { color: #555; font-size: 13px; line-height: 1.5; }
+
+    /* CONTACT */
+    .contact-box {
+      background: #0e0e10;
+      border: 1px solid rgba(74,222,128,0.15);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .contact-email {
+      color: #4ade80;
+      font-size: 20px;
+      font-weight: 700;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 24px;
+    }
+
+    .contact-email:hover { opacity: .8; }
+
+    .contact-note {
+      color: #333;
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      color: #333;
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      footer { flex-direction: column; gap: 8px; padding: 24px; }
+      nav { padding: 20px 24px; }
+      .hero { padding: 60px 0 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">vicefund</div>
+    <span class="nav-tag">alpaca broker api partnership</span>
+  </nav>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-label">partnership overview</div>
+      <h1>vicefund <span>×</span> alpaca</h1>
+      <p>
+        vicefund is a mobile app that helps people break bad habits by automatically investing money — whether they resisted their habit or gave in. we're applying for alpaca broker api access to power real investments for our users.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-label">platform</span>
+          <span class="meta-value">ios & android (expo)</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">launch target</span>
+          <span class="meta-value">october 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">business model</span>
+          <span class="meta-value">subscription only</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">founder</span>
+          <span class="meta-value">nikita kachur</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCEPT -->
+    <div class="section">
+      <div class="section-label">the concept</div>
+      <h2>what vicefund does</h2>
+      <p>users pick a bad habit, set an investment amount, and every time they open the app — whether they resisted or gave in — they invest that amount into their chosen asset. no judgment, no punishment. just wealth building either way.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">💪</div>
+          <h3>resisted the habit</h3>
+          <p>user stayed strong. they tap "i resisted" and invest their set amount as a reward. money goes into their portfolio.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤷</div>
+          <h3>gave in anyway</h3>
+          <p>user slipped. instead of guilt, they tap "i gave in" and invest the same amount. still building wealth.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW WE USE ALPACA -->
+    <div class="section">
+      <div class="section-label">alpaca integration</div>
+      <h2>how we use the broker api</h2>
+      <p>we use alpaca broker api to create and manage brokerage sub-accounts for each user, fund them via ach, and place simple buy orders.</p>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <div>
+            <h4>user signs up in vicefund</h4>
+            <p>account created in firebase. we call alpaca broker api to create a brokerage sub-account with user's kyc data.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <div>
+            <h4>user links bank account</h4>
+            <p>user connects their bank via alpaca's built-in plaid/ach flow. vicefund never sees or stores bank credentials.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <div>
+            <h4>user taps invest</h4>
+            <p>vicefund sends a request to our firebase cloud function (server-side only). the function calls alpaca broker api to place a notional buy order.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <div>
+            <h4>asset purchased</h4>
+            <p>alpaca executes the order in user's sub-account. user sees confirmation + updated portfolio in the app.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">5</div>
+          <div>
+            <h4>user withdraws anytime</h4>
+            <p>user can sell their assets and withdraw funds back to their bank at any time. vicefund places a sell order and alpaca initiates the ach return.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHAT WE NEED -->
+    <div class="section">
+      <div class="section-label">what we need</div>
+      <h2>api access requirements</h2>
+      <p>we need the following alpaca broker api capabilities.</p>
+      <div class="tech-table">
+        <div class="tech-row">
+          <span class="tech-key">account creation</span>
+          <span class="tech-val green">POST /v1/accounts — kyc sub-accounts per user</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">ach funding</span>
+          <span class="tech-val green">bank link + ach transfer via plaid</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">order types</span>
+          <span class="tech-val">notional market buy orders only</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">assets</span>
+          <span class="tech-val">us stocks, etfs (spy, gld, slv), crypto (btc, eth)</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">portfolio data</span>
+          <span class="tech-val">GET /v1/accounts/:id/positions</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">withdrawals</span>
+          <span class="tech-val">sell orders + ach return to bank</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">trading type</span>
+          <span class="tech-val">buy & hold only — no day trading, no leverage, no shorts</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="section">
+      <div class="section-label">technical overview</div>
+      <h2>architecture & stack</h2>
+      <p>alpaca api keys are never exposed to the client. all calls go through firebase cloud functions (server-side only).</p>
+      <div class="tech-table">
+        <div class="tech-row">
+          <span class="tech-key">frontend</span>
+          <span class="tech-val">expo (react native) — ios & android</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">backend</span>
+          <span class="tech-val">firebase cloud functions (node.js)</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">database</span>
+          <span class="tech-val">firebase firestore</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">auth</span>
+          <span class="tech-val">firebase auth (apple, google, email)</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">subscriptions</span>
+          <span class="tech-val">revenuecat — $4.99/mo or $39.99/yr</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">alpaca keys</span>
+          <span class="tech-val green">server-side only — never in client code</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="section">
+      <div class="section-label">security</div>
+      <h2>how we protect users</h2>
+      <p>security is built into the architecture from day one.</p>
+      <div class="security-list">
+        <div class="sec-item">
+          <span class="sec-check">✓</span>
+          <div>
+            <h4>alpaca keys never leave the server</h4>
+            <p>all broker api calls are made from firebase cloud functions. the mobile app never has access to api credentials.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <span class="sec-check">✓</span>
+          <div>
+            <h4>users own their accounts</h4>
+            <p>each user has their own alpaca sub-account. vicefund can only place orders — we cannot move funds between accounts.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <span class="sec-check">✓</span>
+          <div>
+            <h4>bank data handled by alpaca + plaid</h4>
+            <p>vicefund never sees or stores bank credentials. all bank linking goes through alpaca's official plaid integration.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <span class="sec-check">✓</span>
+          <div>
+            <h4>firebase security rules</h4>
+            <p>users can only read and write their own data in firestore. no cross-account data access is possible.</p>
+          </div>
+        </div>
+        <div class="sec-item">
+          <span class="sec-check">✓</span>
+          <div>
+            <h4>simple order types only</h4>
+            <p>we only place notional market buy orders. no complex instruments, no leverage, no risk of account blow-up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUSINESS MODEL -->
+    <div class="section">
+      <div class="section-label">business model</div>
+      <h2>how vicefund makes money</h2>
+      <p>subscription only. we take zero percentage of user investments. our revenue comes entirely from app subscriptions managed by revenuecat.</p>
+      <div class="tech-table">
+        <div class="tech-row">
+          <span class="tech-key">free tier</span>
+          <span class="tech-val">1 habit, limited features</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">pro monthly</span>
+          <span class="tech-val green">$4.99 / month</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">pro yearly</span>
+          <span class="tech-val green">$39.99 / year</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">investment fee</span>
+          <span class="tech-val">$0 — we take nothing</span>
+        </div>
+        <div class="tech-row">
+          <span class="tech-key">trial period</span>
+          <span class="tech-val">7 days free</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section" style="border: none;">
+      <div class="contact-box">
+        <h2>ready to talk</h2>
+        <p>happy to answer any questions, join a call, or provide additional documentation. we're serious about this and ready to move fast.</p>
+        <a class="contact-email" href="mailto:nikitakachur@gmail.com">nikitakachur@gmail.com</a>
+        <p class="contact-note">founder · vicefund · targeting october 2026 launch</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>© 2026 vicefund — alpaca partnership overview</span>
+    <span>investing involves risk. not financial advice.</span>
+  </footer>
+
+</body>
+</html>
