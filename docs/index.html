@@ -5,221 +5,389 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ViceFund — Pay Yourself Either Way</title>
   <meta name="description" content="Resisted your habit? Invest. Gave in? Invest anyway. Either way, you win." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    :root {
-      --bg: #080808;
-      --card: #111111;
-      --green: #4ade80;
-      --white: #ffffff;
-      --gray: #666666;
-      --light: #aaaaaa;
-    }
-
     body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #060608;
+      color: #fff;
+      font-family: 'Inter', -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
+    /* GLOW BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(74, 222, 128, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    * { position: relative; z-index: 1; }
+
+    /* NAV */
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 48px;
+      padding: 24px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      background: rgba(6,6,8,0.8);
+      z-index: 100;
     }
 
     .logo {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
     }
 
     .nav-link {
-      color: var(--gray);
+      color: #666;
       font-size: 14px;
+      font-weight: 500;
       text-decoration: none;
+      transition: color .2s;
     }
 
-    .nav-link:hover { color: var(--white); }
+    .nav-link:hover { color: #fff; }
+
+    .nav-cta {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+
+    .nav-cta:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.2);
+    }
 
     /* HERO */
     .hero {
       text-align: center;
-      padding: 120px 24px 100px;
-      max-width: 800px;
+      padding: 140px 24px 100px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
     .badge {
-      display: inline-block;
-      background: #1a1a1a;
-      color: var(--green);
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(74,222,128,0.08);
+      border: 1px solid rgba(74,222,128,0.2);
+      color: #4ade80;
+      font-size: 13px;
       font-weight: 600;
       padding: 8px 18px;
       border-radius: 100px;
-      margin-bottom: 48px;
-      letter-spacing: 0.5px;
-    }
-
-    .hero h1 {
-      font-size: clamp(40px, 7vw, 72px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -2px;
-      margin-bottom: 32px;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--green);
-    }
-
-    .hero p {
-      font-size: clamp(17px, 2vw, 20px);
-      color: var(--light);
-      line-height: 1.65;
-      max-width: 520px;
-      margin: 0 auto 56px;
-    }
-
-    .cta {
-      display: inline-block;
-      background: var(--white);
-      color: #080808;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 18px 40px;
-      border-radius: 14px;
-      text-decoration: none;
-      transition: opacity .2s;
-    }
-
-    .cta:hover { opacity: .85; }
-
-    .coming {
-      display: block;
-      color: var(--gray);
-      font-size: 13px;
-      margin-top: 16px;
-    }
-
-    /* WIN WIN */
-    .winwin {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 24px;
-      border-top: 1px solid #1a1a1a;
-    }
-
-    .winwin h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 800;
-      text-align: center;
-      margin-bottom: 16px;
-      letter-spacing: -1px;
-    }
-
-    .winwin > p {
-      text-align: center;
-      color: var(--light);
-      font-size: 17px;
       margin-bottom: 56px;
     }
 
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -4px;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 .white { color: #fff; }
+
+    .hero h1 .green {
+      background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(17px, 2.2vw, 21px);
+      color: #666;
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto 64px;
+      font-weight: 400;
+    }
+
+    .hero-sub span { color: #aaa; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 600px) {
-      .cards { grid-template-columns: 1fr; }
+    .btn-main {
+      background: #4ade80;
+      color: #060608;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+      letter-spacing: -0.3px;
     }
 
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 36px 28px;
+    .btn-main:hover { opacity: .9; transform: translateY(-1px); }
+
+    .btn-ghost {
+      color: #666;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 16px 24px;
+      text-decoration: none;
+      transition: color .2s;
     }
 
-    .card-icon {
-      font-size: 36px;
+    .btn-ghost:hover { color: #fff; }
+
+    /* PHONE MOCKUP */
+    .mockup-wrap {
+      margin: 100px auto 0;
+      max-width: 340px;
+      padding: 0 24px;
+    }
+
+    .phone {
+      background: #111113;
+      border-radius: 44px;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      padding: 20px 16px;
+      box-shadow:
+        0 0 0 1px rgba(0,0,0,0.5),
+        0 40px 80px rgba(0,0,0,0.6),
+        0 0 100px rgba(74,222,128,0.06);
+    }
+
+    .phone-screen {
+      background: #0a0a0c;
+      border-radius: 32px;
+      overflow: hidden;
+      padding: 32px 20px 24px;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-label {
+      color: #444;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
       margin-bottom: 20px;
     }
 
-    .card h3 {
-      font-size: 20px;
+    .phone-quote {
+      color: #fff;
+      font-size: 19px;
       font-weight: 800;
-      margin-bottom: 10px;
+      line-height: 1.3;
       letter-spacing: -0.5px;
+      margin-bottom: 16px;
     }
 
-    .card p {
-      color: var(--light);
-      font-size: 15px;
+    .phone-quote em {
+      font-style: normal;
+      color: #4ade80;
+    }
+
+    .phone-sub {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 40px;
+    }
+
+    .phone-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phone-btn-invest {
+      background: #fff;
+      color: #060608;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .phone-btn-gave {
+      background: #1a1a1c;
+      color: #666;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid #222;
+    }
+
+    /* SECTION */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 100px 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .section-label {
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: #555;
+      font-size: 17px;
+      margin-bottom: 56px;
       line-height: 1.6;
     }
 
-    .card.highlight {
-      border: 1px solid #2a2a2a;
+    /* WIN-WIN CARDS */
+    .ww-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      border-radius: 20px;
+      overflow: hidden;
     }
 
-    .result {
-      margin-top: 16px;
+    @media (max-width: 580px) { .ww-grid { grid-template-columns: 1fr; } }
+
+    .ww-card {
+      background: #0e0e10;
+      padding: 40px 32px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: background .2s;
+    }
+
+    .ww-card:hover { background: #111113; }
+    .ww-card:first-child { border-radius: 20px 0 0 20px; }
+    .ww-card:last-child { border-radius: 0 20px 20px 0; }
+
+    @media (max-width: 580px) {
+      .ww-card:first-child { border-radius: 20px 20px 0 0; }
+      .ww-card:last-child { border-radius: 0 0 20px 20px; }
+    }
+
+    .ww-icon {
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+
+    .ww-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .ww-card p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .ww-tag {
       display: inline-block;
-      background: #0d2818;
-      color: var(--green);
+      background: rgba(74,222,128,0.1);
+      color: #4ade80;
       font-size: 13px;
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 100px;
     }
 
-    /* HOW */
-    .how {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 24px;
-      border-top: 1px solid #1a1a1a;
-    }
-
-    .how h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 800;
-      margin-bottom: 56px;
-      text-align: center;
-      letter-spacing: -1px;
-    }
-
+    /* STEPS */
     .steps {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .step {
       display: flex;
-      gap: 24px;
+      gap: 28px;
       align-items: flex-start;
-      padding: 28px;
-      background: var(--card);
+      padding: 32px;
+      background: #0e0e10;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: background .2s;
     }
 
+    .step:hover { background: #111113; }
     .step:first-child { border-radius: 20px 20px 4px 4px; }
     .step:last-child { border-radius: 4px 4px 20px 20px; }
     .step:not(:first-child):not(:last-child) { border-radius: 4px; }
 
     .step-n {
-      width: 28px;
-      height: 28px;
-      background: var(--green);
-      color: #080808;
-      border-radius: 50%;
-      font-size: 13px;
+      width: 32px;
+      height: 32px;
+      background: rgba(74,222,128,0.1);
+      color: #4ade80;
+      border-radius: 10px;
+      font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -232,92 +400,88 @@
       font-size: 17px;
       font-weight: 700;
       margin-bottom: 6px;
+      letter-spacing: -0.3px;
     }
 
     .step p {
-      color: var(--light);
+      color: #555;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     /* STATS */
-    .stats {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 24px;
-      border-top: 1px solid #1a1a1a;
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 2px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 580px) { .stats-grid { grid-template-columns: 1fr; } }
+
+    .stat {
+      background: #0e0e10;
+      padding: 40px 28px;
+      border: 1px solid rgba(255,255,255,0.05);
       text-align: center;
     }
 
-    @media (max-width: 600px) {
-      .stats { grid-template-columns: 1fr; }
-    }
-
-    .stat {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 32px 20px;
-    }
-
     .stat-n {
-      font-size: 42px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -1px;
-      margin-bottom: 10px;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
     }
 
     .stat-l {
-      color: var(--light);
+      color: #444;
       font-size: 13px;
       line-height: 1.5;
     }
 
-    /* CONTACT */
-    .contact {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 24px;
-      border-top: 1px solid #1a1a1a;
+    /* CTA SECTION */
+    .cta-section {
       text-align: center;
     }
 
-    .contact h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 800;
-      margin-bottom: 16px;
-      letter-spacing: -1px;
+    .cta-section .section-title { margin-bottom: 16px; }
+
+    .cta-section p {
+      color: #555;
+      font-size: 17px;
+      margin-bottom: 40px;
     }
 
-    .contact p {
-      color: var(--light);
-      margin-bottom: 32px;
-      font-size: 16px;
-    }
-
-    .contact a {
-      color: var(--green);
-      font-size: 18px;
+    .email-link {
+      color: #4ade80;
+      font-size: 20px;
       font-weight: 700;
       text-decoration: none;
+      transition: opacity .2s;
+      letter-spacing: -0.5px;
     }
 
+    .email-link:hover { opacity: .75; }
+
+    /* FOOTER */
     footer {
-      border-top: 1px solid #1a1a1a;
+      border-top: 1px solid rgba(255,255,255,0.05);
       padding: 32px 48px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       color: #333;
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    @media (max-width: 600px) {
-      footer { flex-direction: column; gap: 8px; text-align: center; }
-      nav { padding: 24px; }
+    @media (max-width: 580px) {
+      footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+      nav { padding: 20px 24px; }
+      .nav-right .nav-link { display: none; }
     }
   </style>
 </head>
@@ -325,38 +489,72 @@
 
   <nav>
     <div class="logo">vicefund</div>
-    <a class="nav-link" href="mailto:nikitakachur@gmail.com">contact</a>
+    <div class="nav-right">
+      <a class="nav-link" href="#how">how it works</a>
+      <a class="nav-cta" href="mailto:nikitakachur@gmail.com">get early access</a>
+    </div>
   </nav>
 
-  <section class="hero">
-    <div class="badge">coming soon · ios & android</div>
-    <h1>pay yourself.<br/>either <em>way.</em></h1>
-    <p>resisted your habit? invest. gave in anyway? invest too. no judgment — just wealth building every single time.</p>
-    <a href="mailto:nikitakachur@gmail.com" class="cta">get early access</a>
-    <span class="coming">launching october 2026</span>
+  <section class="hero" style="border: none;">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      launching october 2026
+    </div>
+    <h1>
+      <span class="white">pay yourself.</span><br/>
+      <span class="green">either way.</span>
+    </h1>
+    <p class="hero-sub">
+      resisted your habit? <span>invest.</span><br/>
+      gave in anyway? <span>invest too.</span><br/>
+      no judgment — just wealth, every time.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:nikitakachur@gmail.com" class="btn-main">get early access</a>
+      <a href="#how" class="btn-ghost">see how it works →</a>
+    </div>
   </section>
 
-  <section class="winwin">
-    <h2>you win either way.</h2>
-    <p>most apps punish you for slipping. we don't.</p>
-    <div class="cards">
-      <div class="card highlight">
-        <div class="card-icon">💪</div>
-        <h3>you resisted</h3>
-        <p>you didn't give in today. celebrate by investing in yourself — put that money into your portfolio instead.</p>
-        <span class="result">→ you invested</span>
+  <div class="mockup-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div>
+          <div class="phone-label">everyone says it.</div>
+          <div class="phone-quote">"if i got a dollar every time i did this… i'd be a <em>millionaire.</em>"</div>
+          <div class="phone-sub">now you can. every time you give in — you invest.</div>
+        </div>
+        <div class="phone-btns">
+          <div class="phone-btn-invest">invest $10 now →</div>
+          <div class="phone-btn-gave">i resisted today</div>
+        </div>
       </div>
-      <div class="card highlight">
-        <div class="card-icon">🤷</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-label">the concept</div>
+    <div class="section-title">you win either way.</div>
+    <div class="section-sub">most apps shame you for slipping. we don't.</div>
+    <div class="ww-grid">
+      <div class="ww-card">
+        <div class="ww-icon">💪</div>
+        <h3>you resisted</h3>
+        <p>you didn't give in today. invest that money into your portfolio and reward yourself for staying strong.</p>
+        <span class="ww-tag">you invested</span>
+      </div>
+      <div class="ww-card">
+        <div class="ww-icon">🤷</div>
         <h3>you gave in</h3>
-        <p>it happens. no judgment. at least make it count — invest the same amount and turn the slip into something good.</p>
-        <span class="result">→ you still invested</span>
+        <p>it happens. no guilt. invest the same amount and turn that slip into something that actually grows for you.</p>
+        <span class="ww-tag">you still invested</span>
       </div>
     </div>
   </section>
 
-  <section class="how">
-    <h2>how it works</h2>
+  <section id="how">
+    <div class="section-label">how it works</div>
+    <div class="section-title">four steps.<br/>one habit.</div>
+    <div class="section-sub">takes less than 2 minutes to set up.</div>
     <div class="steps">
       <div class="step">
         <div class="step-n">1</div>
@@ -376,43 +574,49 @@
         <div class="step-n">3</div>
         <div>
           <h3>tap every time</h3>
-          <p>resisted? tap. gave in? tap anyway. money goes straight into stocks, etfs, or crypto via alpaca.</p>
+          <p>resisted? tap. gave in? tap too. money goes straight into stocks, etfs, or crypto via alpaca.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-n">4</div>
         <div>
           <h3>watch it grow</h3>
-          <p>your portfolio grows whether you quit or not. withdraw anytime — it's your money.</p>
+          <p>your portfolio grows no matter what. withdraw your money anytime — it's always yours.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="stats">
-    <div class="stat">
-      <div class="stat-n">57%</div>
-      <div class="stat-l">of americans have less than $1,000 saved</div>
-    </div>
-    <div class="stat">
-      <div class="stat-n">$23k</div>
-      <div class="stat-l">avg portfolio after 5 years at $10/day invested</div>
-    </div>
-    <div class="stat">
-      <div class="stat-n">66</div>
-      <div class="stat-l">days to form a new habit, per research</div>
+  <section>
+    <div class="section-label">the reality</div>
+    <div class="section-title">the numbers don't lie.</div>
+    <div class="section-sub">real data. no made up stats.</div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-n">57%</div>
+        <div class="stat-l">of americans have less than $1,000 saved — Bankrate 2023</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">$23k</div>
+        <div class="stat-l">avg portfolio after 5 years investing $10/day at S&P 500 returns</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">66</div>
+        <div class="stat-l">days to form a new habit — University College London research</div>
+      </div>
     </div>
   </section>
 
-  <section class="contact">
-    <h2>want early access?</h2>
-    <p>we're launching october 2026. get in touch and be first.</p>
-    <a href="mailto:nikitakachur@gmail.com">nikitakachur@gmail.com</a>
+  <section class="cta-section">
+    <div class="section-label">early access</div>
+    <div class="section-title">be first.</div>
+    <p>we're launching october 2026. get in touch for early access or partnerships.</p>
+    <a class="email-link" href="mailto:nikitakachur@gmail.com">nikitakachur@gmail.com</a>
   </section>
 
   <footer>
     <span>© 2026 vicefund</span>
-    <span>investing involves risk. past performance does not guarantee future results.</span>
+    <span>investing involves risk. not financial advice.</span>
   </footer>
 
 </body>
