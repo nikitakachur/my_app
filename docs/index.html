@@ -3,247 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ViceFund — Turn Your Habits Into Wealth</title>
-  <meta name="description" content="Every time you give in to a bad habit, you invest. Turn your vices into a growing portfolio." />
+  <title>ViceFund — Pay Yourself Either Way</title>
+  <meta name="description" content="Resisted your habit? Invest. Gave in? Invest anyway. Either way, you win." />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #080808;
+      --card: #111111;
+      --green: #4ade80;
+      --white: #ffffff;
+      --gray: #666666;
+      --light: #aaaaaa;
     }
 
     body {
-      background-color: #0a0a0a;
-      color: #ffffff;
+      background: var(--bg);
+      color: var(--white);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     nav {
-      padding: 24px 40px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #1a1a1a;
+      padding: 28px 48px;
     }
 
     .logo {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.5px;
     }
 
-    .nav-email {
-      color: #888;
+    .nav-link {
+      color: var(--gray);
       font-size: 14px;
       text-decoration: none;
     }
 
-    .nav-email:hover {
-      color: #fff;
-    }
+    .nav-link:hover { color: var(--white); }
 
+    /* HERO */
     .hero {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 100px 40px 80px;
       text-align: center;
+      padding: 120px 24px 100px;
+      max-width: 800px;
+      margin: 0 auto;
     }
 
-    .hero-tag {
+    .badge {
       display: inline-block;
       background: #1a1a1a;
-      color: #888;
+      color: var(--green);
       font-size: 12px;
-      padding: 6px 16px;
+      font-weight: 600;
+      padding: 8px 18px;
       border-radius: 100px;
-      margin-bottom: 40px;
-      letter-spacing: 1px;
+      margin-bottom: 48px;
+      letter-spacing: 0.5px;
     }
 
     .hero h1 {
-      font-size: clamp(36px, 6vw, 64px);
+      font-size: clamp(40px, 7vw, 72px);
       font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 24px;
-      letter-spacing: -1px;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 32px;
     }
 
-    .hero h1 span {
-      color: #4ade80;
+    .hero h1 em {
+      font-style: normal;
+      color: var(--green);
     }
 
     .hero p {
-      font-size: 20px;
-      color: #aaa;
-      line-height: 1.6;
-      margin-bottom: 48px;
-      max-width: 540px;
-      margin-left: auto;
-      margin-right: auto;
+      font-size: clamp(17px, 2vw, 20px);
+      color: var(--light);
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 auto 56px;
     }
 
-    .cta-group {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: #ffffff;
-      color: #0a0a0a;
-      padding: 16px 32px;
-      border-radius: 12px;
+    .cta {
+      display: inline-block;
+      background: var(--white);
+      color: #080808;
       font-size: 16px;
       font-weight: 700;
+      padding: 18px 40px;
+      border-radius: 14px;
       text-decoration: none;
-      transition: opacity 0.2s;
+      transition: opacity .2s;
     }
 
-    .btn-primary:hover {
-      opacity: 0.85;
+    .cta:hover { opacity: .85; }
+
+    .coming {
+      display: block;
+      color: var(--gray);
+      font-size: 13px;
+      margin-top: 16px;
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: #888;
-      padding: 16px 32px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid #333;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .btn-secondary:hover {
-      border-color: #888;
-      color: #fff;
-    }
-
-    .how {
-      max-width: 720px;
+    /* WIN WIN */
+    .winwin {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 80px 40px;
+      padding: 80px 24px;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .winwin h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .winwin > p {
+      text-align: center;
+      color: var(--light);
+      font-size: 17px;
+      margin-bottom: 56px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 36px 28px;
+    }
+
+    .card-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .card p {
+      color: var(--light);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .card.highlight {
+      border: 1px solid #2a2a2a;
+    }
+
+    .result {
+      margin-top: 16px;
+      display: inline-block;
+      background: #0d2818;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    /* HOW */
+    .how {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 24px;
       border-top: 1px solid #1a1a1a;
     }
 
     .how h2 {
-      font-size: 32px;
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
-      margin-bottom: 48px;
+      margin-bottom: 56px;
       text-align: center;
+      letter-spacing: -1px;
     }
 
     .steps {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 2px;
     }
 
     .step {
-      background: #1a1a1a;
-      border-radius: 16px;
-      padding: 28px;
       display: flex;
-      gap: 20px;
+      gap: 24px;
       align-items: flex-start;
+      padding: 28px;
+      background: var(--card);
     }
 
-    .step-num {
-      background: #4ade80;
-      color: #0a0a0a;
-      width: 32px;
-      height: 32px;
+    .step:first-child { border-radius: 20px 20px 4px 4px; }
+    .step:last-child { border-radius: 4px 4px 20px 20px; }
+    .step:not(:first-child):not(:last-child) { border-radius: 4px; }
+
+    .step-n {
+      width: 28px;
+      height: 28px;
+      background: var(--green);
+      color: #080808;
       border-radius: 50%;
+      font-size: 13px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .step h3 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .step p {
-      color: #888;
-      font-size: 15px;
-      line-height: 1.5;
+      color: var(--light);
+      font-size: 14px;
+      line-height: 1.55;
     }
 
+    /* STATS */
     .stats {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 80px 40px;
+      padding: 80px 24px;
       border-top: 1px solid #1a1a1a;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 24px;
-    }
-
-    .stat {
-      background: #1a1a1a;
-      border-radius: 16px;
-      padding: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
       text-align: center;
     }
 
-    .stat-num {
-      font-size: 40px;
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+    }
+
+    .stat {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px 20px;
+    }
+
+    .stat-n {
+      font-size: 42px;
       font-weight: 800;
-      color: #4ade80;
-      margin-bottom: 8px;
+      color: var(--green);
+      letter-spacing: -1px;
+      margin-bottom: 10px;
     }
 
-    .stat-label {
-      color: #888;
-      font-size: 14px;
-      line-height: 1.4;
+    .stat-l {
+      color: var(--light);
+      font-size: 13px;
+      line-height: 1.5;
     }
 
+    /* CONTACT */
     .contact {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 80px 40px;
+      padding: 80px 24px;
       border-top: 1px solid #1a1a1a;
       text-align: center;
     }
 
     .contact h2 {
-      font-size: 32px;
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
       margin-bottom: 16px;
+      letter-spacing: -1px;
     }
 
     .contact p {
-      color: #888;
+      color: var(--light);
       margin-bottom: 32px;
       font-size: 16px;
     }
 
     .contact a {
-      color: #4ade80;
+      color: var(--green);
       font-size: 18px;
       font-weight: 700;
       text-decoration: none;
     }
 
-    .contact a:hover {
-      opacity: 0.8;
-    }
-
     footer {
       border-top: 1px solid #1a1a1a;
-      padding: 32px 40px;
-      text-align: center;
-      color: #444;
+      padding: 32px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #333;
       font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+      nav { padding: 24px; }
     }
   </style>
 </head>
@@ -251,16 +325,33 @@
 
   <nav>
     <div class="logo">vicefund</div>
-    <a class="nav-email" href="mailto:nikitakachur@gmail.com">contact us</a>
+    <a class="nav-link" href="mailto:nikitakachur@gmail.com">contact</a>
   </nav>
 
   <section class="hero">
-    <div class="hero-tag">coming soon — ios & android</div>
-    <h1>"if i got a dollar every time i did this… <span>i'd be a millionaire."</span></h1>
-    <p>now you will be. every time you give in to a bad habit — you invest. turn your vices into a growing portfolio.</p>
-    <div class="cta-group">
-      <a href="mailto:nikitakachur@gmail.com" class="btn-primary">get early access</a>
-      <a href="mailto:nikitakachur@gmail.com" class="btn-secondary">contact us</a>
+    <div class="badge">coming soon · ios & android</div>
+    <h1>pay yourself.<br/>either <em>way.</em></h1>
+    <p>resisted your habit? invest. gave in anyway? invest too. no judgment — just wealth building every single time.</p>
+    <a href="mailto:nikitakachur@gmail.com" class="cta">get early access</a>
+    <span class="coming">launching october 2026</span>
+  </section>
+
+  <section class="winwin">
+    <h2>you win either way.</h2>
+    <p>most apps punish you for slipping. we don't.</p>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-icon">💪</div>
+        <h3>you resisted</h3>
+        <p>you didn't give in today. celebrate by investing in yourself — put that money into your portfolio instead.</p>
+        <span class="result">→ you invested</span>
+      </div>
+      <div class="card highlight">
+        <div class="card-icon">🤷</div>
+        <h3>you gave in</h3>
+        <p>it happens. no judgment. at least make it count — invest the same amount and turn the slip into something good.</p>
+        <span class="result">→ you still invested</span>
+      </div>
     </div>
   </section>
 
@@ -268,31 +359,31 @@
     <h2>how it works</h2>
     <div class="steps">
       <div class="step">
-        <div class="step-num">1</div>
+        <div class="step-n">1</div>
         <div>
           <h3>pick your vice</h3>
           <p>smoking, alcohol, fast food, social media — choose the habit you want to change.</p>
         </div>
       </div>
       <div class="step">
-        <div class="step-num">2</div>
+        <div class="step-n">2</div>
         <div>
-          <h3>set your investment amount</h3>
-          <p>decide how much you want to invest every time you slip. $1, $5, $20 — you choose.</p>
+          <h3>set your amount</h3>
+          <p>decide how much to invest each time. $1, $5, $20 — your choice. no pressure.</p>
         </div>
       </div>
       <div class="step">
-        <div class="step-num">3</div>
+        <div class="step-n">3</div>
         <div>
-          <h3>slip → invest</h3>
-          <p>every time you give in, tap the button. money goes straight into your chosen asset — stocks, etfs, or crypto.</p>
+          <h3>tap every time</h3>
+          <p>resisted? tap. gave in? tap anyway. money goes straight into stocks, etfs, or crypto via alpaca.</p>
         </div>
       </div>
       <div class="step">
-        <div class="step-num">4</div>
+        <div class="step-n">4</div>
         <div>
-          <h3>watch your portfolio grow</h3>
-          <p>whether you quit the habit or not — you're building wealth. withdraw anytime.</p>
+          <h3>watch it grow</h3>
+          <p>your portfolio grows whether you quit or not. withdraw anytime — it's your money.</p>
         </div>
       </div>
     </div>
@@ -300,27 +391,28 @@
 
   <section class="stats">
     <div class="stat">
-      <div class="stat-num">57%</div>
-      <div class="stat-label">of americans have less than $1,000 saved</div>
+      <div class="stat-n">57%</div>
+      <div class="stat-l">of americans have less than $1,000 saved</div>
     </div>
     <div class="stat">
-      <div class="stat-num">$23k</div>
-      <div class="stat-label">avg portfolio after 5 years investing $10/slip</div>
+      <div class="stat-n">$23k</div>
+      <div class="stat-l">avg portfolio after 5 years at $10/day invested</div>
     </div>
     <div class="stat">
-      <div class="stat-num">66</div>
-      <div class="stat-label">days to form a new habit, according to research</div>
+      <div class="stat-n">66</div>
+      <div class="stat-l">days to form a new habit, per research</div>
     </div>
   </section>
 
   <section class="contact">
-    <h2>get in touch</h2>
-    <p>questions, partnerships, or early access requests.</p>
+    <h2>want early access?</h2>
+    <p>we're launching october 2026. get in touch and be first.</p>
     <a href="mailto:nikitakachur@gmail.com">nikitakachur@gmail.com</a>
   </section>
 
   <footer>
-    © 2026 vicefund. investing involves risk. past performance does not guarantee future results.
+    <span>© 2026 vicefund</span>
+    <span>investing involves risk. past performance does not guarantee future results.</span>
   </footer>
 
 </body>
